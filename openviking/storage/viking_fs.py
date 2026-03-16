@@ -177,7 +177,7 @@ class VikingFS:
 
     @staticmethod
     def _default_ctx() -> RequestContext:
-        return RequestContext(user=UserIdentifier.the_default_user(), role=Role.ROOT)
+        return RequestContext(user=UserIdentifier.the_default_user(), role=Role.USER)
 
     def _ctx_or_default(self, ctx: Optional[RequestContext]) -> RequestContext:
         if ctx is not None:
