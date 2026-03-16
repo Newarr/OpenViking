@@ -330,6 +330,12 @@ class SemanticProcessor(DequeueHandlerBase):
         """Process single directory, generate .abstract.md and .overview.md."""
         viking_fs = get_viking_fs()
 
+        # Check if summarization should be skipped (keep L0 raw content only)
+        skip_summarization = (
+            self._current_msg is not None
+            and getattr(self._current_msg, "skip_summarization", False)
+        )
+
         # 1. Collect .abstract.md from subdirectories (already processed earlier)
         children_abstracts = await self._collect_children_abstracts(children_uris)
 
@@ -338,11 +344,18 @@ class SemanticProcessor(DequeueHandlerBase):
             file_paths, context_type=context_type, parent_uri=uri, enqueue_files=True
         )
 
-        # 3. Generate .overview.md (contains brief description)
-        overview = await self._generate_overview(uri, file_summaries, children_abstracts)
+        if skip_summarization:
+            # Skip L1/L2 generation — use minimal placeholders so vectorization
+            # still has something to index against.
+            dir_name = uri.split("/")[-1]
+            overview = f"# {dir_name}\n\nDirectory with {len(file_paths)} file(s) and {len(children_uris)} subdirectory(ies)."
+            abstract = overview.split("\n")[-1]
+        else:
+            # 3. Generate .overview.md (contains brief description)
+            overview = await self._generate_overview(uri, file_summaries, children_abstracts)
 
-        # 4. Extract abstract from overview
-        abstract = self._extract_abstract_from_overview(overview)
+            # 4. Extract abstract from overview
+            abstract = self._extract_abstract_from_overview(overview)
 
         # 5. Write files
         await viking_fs.write_file(f"{uri}/.overview.md", overview, ctx=self._current_ctx)

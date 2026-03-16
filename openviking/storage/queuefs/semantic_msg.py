@@ -37,6 +37,7 @@ class SemanticMsg:
     role: str = "root"
     # Additional flags
     skip_vectorization: bool = False
+    skip_summarization: bool = False
     telemetry_id: str = ""
 
     def __init__(
@@ -49,6 +50,7 @@ class SemanticMsg:
         agent_id: str = "default",
         role: str = "root",
         skip_vectorization: bool = False,
+        skip_summarization: bool = False,
         telemetry_id: str = "",
     ):
         self.id = str(uuid4())
@@ -60,6 +62,7 @@ class SemanticMsg:
         self.agent_id = agent_id
         self.role = role
         self.skip_vectorization = skip_vectorization
+        self.skip_summarization = skip_summarization
         self.telemetry_id = telemetry_id
 
     def to_dict(self) -> Dict[str, Any]:
@@ -96,6 +99,7 @@ class SemanticMsg:
             agent_id=data.get("agent_id", "default"),
             role=data.get("role", "root"),
             skip_vectorization=data.get("skip_vectorization", False),
+            skip_summarization=data.get("skip_summarization", False),
             telemetry_id=data.get("telemetry_id", ""),
         )
         if "id" in data and data["id"]:
