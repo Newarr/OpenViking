@@ -30,7 +30,7 @@ class RegisterUserRequest(BaseModel):
 
 
 class SetRoleRequest(BaseModel):
-    role: str
+    role: Role
 
 
 def _get_api_key_manager(request: Request):
