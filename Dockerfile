@@ -35,6 +35,7 @@ WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 COPY pyproject.toml uv.lock setup.py README.md ./
 COPY crates/ crates/
+COPY build_support/ build_support/
 COPY openviking/ openviking/
 COPY openviking_cli/ openviking_cli/
 COPY src/ src/
