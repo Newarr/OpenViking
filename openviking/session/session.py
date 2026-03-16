@@ -80,7 +80,7 @@ class Session:
         self._vikingdb_manager = vikingdb_manager
         self._session_compressor = session_compressor
         self.user = user or UserIdentifier.the_default_user()
-        self.ctx = ctx or RequestContext(user=self.user, role=Role.ROOT)
+        self.ctx = ctx or RequestContext(user=self.user, role=Role.USER)
         self.session_id = session_id or str(uuid4())
         self.created_at = datetime.now()
         self._auto_commit_threshold = auto_commit_threshold
